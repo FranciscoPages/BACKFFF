@@ -1,0 +1,18 @@
+<h1>Mi Carrito</h1>
+
+{{#if cart.products.length}}
+  <div class="cart-items">
+    {{#each cart.products}}
+      <div class="cart-item">
+        <h2>{{this.product.title}}</h2>
+        <p>Cantidad: {{this.quantity}}</p>
+        <p>Subtotal: ${{multiply this.quantity this.product.price}}</p>
+      </div>
+    {{/each}}
+  </div>
+  <p>Total: ${{calculateTotal cart.products}}</p>
+{{else}}
+  <p>El carrito está vacío</p>
+{{/if}}
+
+<a href="/products">Seguir comprando</a>
